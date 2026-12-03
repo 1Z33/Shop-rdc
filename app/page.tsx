@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MapPin, Search, Store } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Store } from "lucide-react";
 import { ProductCatalogue } from "@/components/marketplace/product-catalogue";
 import { SiteHeader } from "@/components/marketplace/site-header";
 import { categories, shops } from "@/data/marketplace";
