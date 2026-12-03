@@ -2,6 +2,39 @@
 
 Marketplace multiservices congolaise — prototype web interactif de démonstration.
 
+## Vision
+
+Shop RDC accueille les commerces, les indépendants, les artisans et les petites et moyennes entreprises de nombreux secteurs en RDC. La plateforme ne se limite pas à la vente de produits : elle doit aussi permettre de présenter des prestations, de recevoir des demandes de devis, des commandes et des réservations.
+
+## Secteurs prévus
+
+- Boutiques et magasins : mode, chaussures, cosmétiques, téléphones, meubles et électroménager.
+- Beauté : salons de coiffure, barbiers, instituts, maquilleurs et ongleries.
+- Restauration : restaurants, fast-foods, cafés, pâtisseries, traiteurs et boulangeries.
+- Hébergement : hôtels, résidences, appartements meublés et maisons d'hôtes.
+- Automobile : garages, mécaniciens, car wash, pièces détachées et location de véhicules.
+- Technologie : vente, réparation informatique et téléphonie, assistance numérique.
+- Maison et construction : mobilier, décoration, plomberie, électricité, peinture et matériaux.
+- Transport et logistique : transporteurs, livraison, déménagement et location.
+- Immobilier : agences, locations, ventes et demandes de visite.
+- Santé et bien-être : centres de bien-être, sport et services autorisés du secteur.
+- Éducation : écoles, centres de formation, cours et ateliers.
+- Événementiel et création : photographie, vidéo, décoration, DJ et organisation.
+- Services professionnels : conseil, comptabilité, nettoyage et maintenance.
+
+## Modèles d'activité
+
+Chaque secteur doit disposer d'un parcours adapté :
+- Commerce : produits, prix, stock et panier.
+- Salon : prestations, tarifs, horaires et rendez-vous.
+- Restaurant : menu, commandes, retrait et livraison.
+- Hôtel : chambres, équipements, prix par nuit et disponibilités.
+- Garage : interventions, demandes de devis et rendez-vous.
+- Immobilier : annonces, caractéristiques et visites.
+- Prestataire : portfolio, forfaits, demandes de devis ou réservation.
+
+La section des secteurs et les modèles ci-dessus présentent la direction produit. Les réservations, devis, commandes de services et paiements ne sont pas encore des fonctionnalités connectées dans ce prototype.
+
 ## Stack
 
 - Next.js 15.5 / App Router
@@ -10,9 +43,9 @@ Marketplace multiservices congolaise — prototype web interactif de démonstrat
 - ESLint 8 avec configuration Next.js
 - Framer Motion et React Three Fiber / Drei disponibles pour les prochaines interactions animées et scènes 3D
 
-## Fonctionnalités du prototype
+## Fonctionnalités actuelles du prototype
 
-- Accueil marketplace responsive
+- Accueil marketplace responsive avec présentation multisectorielle
 - Catalogue avec recherche par produit, boutique, catégorie et ville
 - Fiches produits détaillées : description, caractéristiques, stock fictif et vendeur
 - Pages individuelles de boutiques : présentation, histoire et catalogue vendeur
