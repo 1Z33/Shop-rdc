@@ -62,6 +62,8 @@ La section des secteurs et les modèles ci-dessus présentent la direction produ
 - Pages individuelles de boutiques : présentation, histoire et catalogue vendeur
 - Panier persistant dans le navigateur (localStorage) : ajout, quantité, suppression et total
 - Navigation catalogue → fiche produit → boutique → panier → formulaire de commande → confirmation → historique client
+- Parcours client sectoriel depuis chaque offre : commande, réservation, rendez-vous, devis, visite, demande de transport ou inscription sur `/demande`
+- Boîte de réception professionnelle `/espace-pro/demandes` avec consultation et changement du statut des demandes
 - Gestion professionnelle des commandes de démonstration et modification de leur statut
 - Gestion du catalogue, du profil commercial, des horaires et prévisualisation de la vitrine
 - Navigation mobile, états de chargement, page 404, récupération après erreur et focus clavier visibles
@@ -97,9 +99,11 @@ npm run build
 - `/espace-pro/gestion` — catalogue et profil professionnel
 - `/espace-pro/activite` — outils métier sectoriels
 - `/espace-pro/commandes` — suivi des commandes clients de démonstration
+- `/espace-pro/demandes` — boîte de réception des demandes sectorielles
+- `/demande` — formulaire client sectoriel (également accessible depuis chaque offre)
 - `/espace-pro/apercu` — prévisualisation de la vitrine
 - `/commande` — formulaire de commande de démonstration
 - `/commande/confirmation` — confirmation locale
 - `/commandes` — historique client
 
-Les boutiques, produits, stocks et prix sont fictifs. Le panier, les favoris, les produits à comparer et l’historique de consultation sont enregistrés uniquement dans le navigateur. Les recommandations sont calculées à partir de ces données locales et du catalogue de démonstration. Aucun paiement, compte utilisateur, commande réelle, réservation réelle, demande de devis transmise, avis vérifié, profil vendeur vérifié ou service backend n'est connecté. Les formulaires sectoriels et les commandes professionnelles restent stockés dans le navigateur utilisé pour la démonstration. Les données de l'espace professionnel sont fictives et servent uniquement à présenter les interfaces analytiques.
+Les boutiques, produits, stocks et prix sont fictifs. Le panier, les favoris, les produits à comparer et l’historique de consultation sont enregistrés uniquement dans le navigateur. Les recommandations sont calculées à partir de ces données locales et du catalogue de démonstration. Aucun paiement, compte utilisateur, commande réelle, réservation réelle, demande de devis transmise, avis vérifié, profil vendeur vérifié ou service backend n'est connecté. Les demandes sectorielles et les commandes professionnelles restent stockées dans le navigateur utilisé pour la démonstration : client et professionnel doivent utiliser le même navigateur et le même appareil pour voir le même jeu de données. Aucune notification ni synchronisation multi-appareil n'est active. Les données de l'espace professionnel sont fictives et servent uniquement à présenter les interfaces analytiques.
