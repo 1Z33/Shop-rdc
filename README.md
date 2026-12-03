@@ -46,6 +46,8 @@ La section des secteurs et les modèles ci-dessus présentent la direction produ
 ## Fonctionnalités actuelles du prototype
 
 - Accueil marketplace responsive avec présentation multisectorielle
+- Espace professionnel de démonstration sur `/espace-pro` avec tableau de bord analytique adapté à six types d'activité
+- Indicateurs KPI, graphique d'évolution comparatif, répartition par catégorie/canal et tableaux d'opérations récentes
 - Catalogue avec recherche par produit, boutique, catégorie et ville
 - Fiches produits détaillées : description, caractéristiques, stock fictif et vendeur
 - Pages individuelles de boutiques : présentation, histoire et catalogue vendeur
@@ -76,5 +78,6 @@ npm run build
 - `/produit/sac-nuru-cuir-cognac` — fiche produit
 - `/boutique/atelier-mwezi` — boutique
 - `/panier` — panier
+- `/espace-pro` — tableau de bord professionnel (données fictives)
 
-Les boutiques, produits, stocks et prix sont fictifs. Le panier est enregistré uniquement dans le navigateur. Aucun paiement, compte utilisateur, commande réelle ou service backend n'est connecté.
+Les boutiques, produits, stocks et prix sont fictifs. Le panier est enregistré uniquement dans le navigateur. Aucun paiement, compte utilisateur, commande réelle ou service backend n'est connecté. Les données de l'espace professionnel sont fictives et servent uniquement à présenter les interfaces analytiques.
