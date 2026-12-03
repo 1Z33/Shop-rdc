@@ -47,6 +47,9 @@ La section des secteurs et les modèles ci-dessus présentent la direction produ
 
 - Accueil marketplace responsive avec présentation multisectorielle
 - Espace professionnel de démonstration sur `/espace-pro` avec tableau de bord analytique adapté à six types d'activité
+- Espace métier `/espace-pro/activite` avec formulaires adaptés à 13 secteurs : commerce, restaurant, hôtel, salon, garage, immobilier, transport, éducation, événementiel, services, construction, bien-être et technologie
+- Gestion locale des menus, chambres, prestations, interventions, annonces, programmes, forfaits et offres sectorielles
+- Prévisualisation des offres saisies dans chaque secteur et suppression des entrées de démonstration
 - Indicateurs KPI, graphiques avec sélection du chiffre d'affaires, des coûts estimés, du bénéfice estimé et du volume d'activité
 - Filtres de période (7, 30, 90 jours, année) et sélection d'une plage de dates personnalisée
 - Premiers indicateurs financiers simulés (coûts, bénéfice et marge), explicitement signalés comme hypothèses de démonstration
@@ -58,7 +61,11 @@ La section des secteurs et les modèles ci-dessus présentent la direction produ
 - Fiches produits détaillées : description, caractéristiques, stock fictif et vendeur
 - Pages individuelles de boutiques : présentation, histoire et catalogue vendeur
 - Panier persistant dans le navigateur (localStorage) : ajout, quantité, suppression et total
-- Navigation catalogue → fiche produit → boutique → panier
+- Navigation catalogue → fiche produit → boutique → panier → formulaire de commande → confirmation → historique client
+- Gestion professionnelle des commandes de démonstration et modification de leur statut
+- Gestion du catalogue, du profil commercial, des horaires et prévisualisation de la vitrine
+- Navigation mobile, états de chargement, page 404, récupération après erreur et focus clavier visibles
+- Réduction des animations selon la préférence système et retours accessibles après ajout au panier
 - Visuels produits stylisés en CSS avec profondeur et animations discrètes
 
 ## Démarrage
@@ -87,5 +94,12 @@ npm run build
 - `/favoris` — sélection personnelle du client
 - `/comparateur` — comparaison de produits
 - `/espace-pro` — tableau de bord professionnel (données fictives)
+- `/espace-pro/gestion` — catalogue et profil professionnel
+- `/espace-pro/activite` — outils métier sectoriels
+- `/espace-pro/commandes` — suivi des commandes clients de démonstration
+- `/espace-pro/apercu` — prévisualisation de la vitrine
+- `/commande` — formulaire de commande de démonstration
+- `/commande/confirmation` — confirmation locale
+- `/commandes` — historique client
 
-Les boutiques, produits, stocks et prix sont fictifs. Le panier, les favoris, les produits à comparer et l’historique de consultation sont enregistrés uniquement dans le navigateur. Les recommandations sont calculées à partir de ces données locales et du catalogue de démonstration. Aucun paiement, compte utilisateur, commande réelle, avis vérifié, profil vendeur vérifié ou service backend n'est connecté. Les données de l'espace professionnel sont fictives et servent uniquement à présenter les interfaces analytiques.
+Les boutiques, produits, stocks et prix sont fictifs. Le panier, les favoris, les produits à comparer et l’historique de consultation sont enregistrés uniquement dans le navigateur. Les recommandations sont calculées à partir de ces données locales et du catalogue de démonstration. Aucun paiement, compte utilisateur, commande réelle, réservation réelle, demande de devis transmise, avis vérifié, profil vendeur vérifié ou service backend n'est connecté. Les formulaires sectoriels et les commandes professionnelles restent stockés dans le navigateur utilisé pour la démonstration. Les données de l'espace professionnel sont fictives et servent uniquement à présenter les interfaces analytiques.
