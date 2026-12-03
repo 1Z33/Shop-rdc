@@ -124,8 +124,40 @@ function Donut({ items }: { items: {label:string;value:number;color:string}[] })
 export function ProfessionalDashboard() {
   const [type,setType] = useState<BusinessType>("store");
   const [range,setRange] = useState("30 derniers jours");
+  const [customStart,setCustomStart] = useState("2026-11-04");
+  const [customEnd,setCustomEnd] = useState("2026-12-03");
+  const [chartMode,setChartMode] = useState<"revenue"|"costs"|"profit"|"activity">("revenue");
   const [mobileOpen,setMobileOpen] = useState(false);
   const data = useMemo(()=>datasets[type],[type]);
+  const periodDays = useMemo(() => {
+    if (range === "7 derniers jours") return 7;
+    if (range === "90 derniers jours") return 90;
+    if (range === "Cette année") return 365;
+    if (range !== "Personnalisée") return 30;
+    const start = new Date(customStart + "T12:00:00");
+    const end = new Date(customEnd + "T12:00:00");
+    if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end < start) return 30;
+    return Math.max(1,Math.floor((end.getTime()-start.getTime())/86400000)+1);
+  },[range,customStart,customEnd]);
+  const sampleCount = Math.min(12,Math.max(2,Math.ceil(periodDays/7)));
+  const sample = (values:number[]) => Array.from({length:sampleCount},(_,i)=>values[Math.round(i*(values.length-1)/(sampleCount-1))]);
+  const revenueTotal = Number(data.chartMetric.replace(/[^0-9,]/g,"").replace(",","."));
+  const chartFactors = {revenue:1,costs:.62,profit:.38,activity:.72};
+  const chartTitles = {revenue:data.chartTitle,costs:"Évolution des coûts estimés",profit:"Évolution du bénéfice estimé",activity:"Évolution du volume d'activité"};
+  const chartTotal = chartMode==="costs"?revenueTotal*.62:chartMode==="profit"?revenueTotal*.38:chartMode==="activity"?Number(data.metrics[1].value.replace(/[^0-9,]/g,"").replace(",",".")):revenueTotal;
+  const chartCurrent = sample(data.series).map(v=>v*chartFactors[chartMode]);
+  const chartPrevious = sample(data.comparison).map(v=>v*chartFactors[chartMode]);
+  const chartLabels = Array.from({length:Math.min(7,sampleCount)},(_,i)=>{
+    const start = new Date((range==="Personnalisée"?customStart:"2026-11-04")+"T12:00:00");
+    start.setDate(start.getDate()+Math.round(i*(periodDays-1)/(Math.min(7,sampleCount)-1)));
+    return start.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});
+  });
+  const formatMoney = (v:number) => "$"+Math.round(v).toLocaleString("fr-FR");
+  const financeMetrics = [
+    {label:"Coûts estimés",value:formatMoney(revenueTotal*.62),change:"62 % du CA",up:false,note:"hypothèse de démonstration"},
+    {label:"Bénéfice estimé",value:formatMoney(revenueTotal*.38),change:"38 % du CA",up:true,note:"hypothèse de démonstration"},
+    {label:"Marge estimée",value:"38,0 %",change:"marge simulée",up:true,note:"à recalculer avec les coûts réels"},
+  ];
   const nav = [
     {label:"Vue d'ensemble",icon:LayoutDashboard,active:true},
     {label:"Commandes & activité",icon:ClipboardList},
