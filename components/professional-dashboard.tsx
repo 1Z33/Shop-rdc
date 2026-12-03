@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Activity, ArrowDownRight, ArrowUpRight, CalendarDays, ChartNoAxesCombined,
-  ChevronDown, CircleHelp, ClipboardList, Clock3, Download, Filter,
-  LayoutDashboard, LifeBuoy, LogOut, MoreHorizontal, Package, Search,
+  ChevronDown, ClipboardList, Clock3, Download,
+  LayoutDashboard, LifeBuoy, Package, Search,
   Settings2, ShoppingBag, Sparkles, Users, Wallet, Bell, Menu, X,
 } from "lucide-react";
 
@@ -170,7 +170,7 @@ export function ProfessionalDashboard() {
   ];
   return <div className="min-h-screen bg-[#f4f3ef] text-[#172b3a]">
     <aside className={`fixed inset-y-0 left-0 z-40 flex w-[258px] flex-col border-r border-[#e5e2da] bg-[#fbfaf7] transition-transform duration-200 lg:translate-x-0 ${mobileOpen?"translate-x-0":"-translate-x-full"}`}>
-      <div className="flex h-[76px] items-center justify-between border-b border-[#e9e6df] px-6"><a href="/" className="text-[21px] font-semibold tracking-[-.06em]">shop<span className="text-[#b89555]">.</span>rdc</a><button onClick={()=>setMobileOpen(false)} className="lg:hidden" aria-label="Fermer le menu"><X size={19}/></button></div>
+      <div className="flex h-[76px] items-center justify-between border-b border-[#e9e6df] px-6"><Link href="/" className="text-[21px] font-semibold tracking-[-.06em]">shop<span className="text-[#b89555]">.</span>rdc</Link><button onClick={()=>setMobileOpen(false)} className="lg:hidden" aria-label="Fermer le menu"><X size={19}/></button></div>
       <div className="px-4 pt-6"><p className="px-3 text-[9px] font-semibold uppercase tracking-[.18em] text-[#9aa1a2]">Espace professionnel</p><div className="mt-3 flex items-center gap-3 border border-[#e8e4dc] bg-white p-3"><div className="flex h-9 w-9 items-center justify-center bg-[#e8e2d6] text-xs font-semibold text-[#715d3b]">AM</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">Atelier Mwezi</p><p className="mt-1 text-[10px] text-[#879198]">Compte de démonstration</p></div><ChevronDown size={14} className="text-[#879198]"/></div></div>
       <nav className="mt-8 px-4"><p className="px-3 pb-3 text-[9px] font-semibold uppercase tracking-[.18em] text-[#9aa1a2]">Gestion</p>{nav.map(item=><Link key={item.label} href={item.label==="Vue d'ensemble"?"/espace-pro":item.label==="Commandes & activité"?"/espace-pro/commandes":"/espace-pro/activite"} className={`mb-1 flex w-full items-center gap-3 px-3 py-3 text-left text-xs transition-colors ${item.active?"bg-[#172b3a] text-white":"text-[#65727a] hover:bg-[#f0eee8]"}`}><item.icon size={16}/>{item.label}{item.label==="Commandes & activité"&&<span className="ml-auto text-[10px] opacity-70">8</span>}</Link>)}</nav>
       <div className="mt-auto px-4 pb-5"><div className="mb-4 border border-[#e8e4dc] bg-[#f4f1e9] p-4"><div className="flex items-center gap-2 text-[#9b7841]"><Sparkles size={14}/><span className="text-[10px] font-semibold uppercase tracking-wider">Shop RDC Insights</span></div><p className="mt-2 text-xs font-medium leading-5">Vos données, des décisions plus éclairées.</p><p className="mt-1 text-[10px] leading-4 text-[#7d8585]">Bientôt : recommandations intelligentes et prévisions.</p></div><Link href="/espace-pro/activite" className="flex w-full items-center gap-3 px-3 py-2.5 text-xs text-[#65727a] hover:bg-[#f0eee8]"><Settings2 size={16}/>Outils par secteur</Link><button className="flex w-full items-center gap-3 px-3 py-2.5 text-xs text-[#65727a] hover:bg-[#f0eee8]"><LifeBuoy size={16}/>Centre d'aide</button></div>
