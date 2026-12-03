@@ -4,6 +4,7 @@ import { ArrowLeft, MapPin, PackageCheck, Store } from "lucide-react";
 import { AddToCartButton } from "@/components/marketplace/add-to-cart-button";
 import { ProductVisual } from "@/components/marketplace/product-visual";
 import { SiteHeader } from "@/components/marketplace/site-header";
+import { ProductActions, RecentlyViewedTracker, RecommendedProducts } from "@/components/marketplace/customer-tools";
 import { getProduct, getShop, products, formatUSD } from "@/data/marketplace";
 
 export function generateStaticParams() {
@@ -19,6 +20,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <main className="min-h-screen">
       <div className="bg-[#172b3a] px-4 py-2 text-center text-[10px] tracking-[.13em] text-white/80">LE COMMERCE CONGOLAIS, À PORTÉE DE CLIC</div>
       <SiteHeader/>
+      <RecentlyViewedTracker productId={product.id}/>
       <div className="shell py-8">
         <Link href="/#catalogue" className="inline-flex items-center gap-2 text-xs text-[#64717b] hover:text-[#172b3a]"><ArrowLeft size={14}/> Retour au catalogue</Link>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_.95fr]">
@@ -28,7 +30,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{product.name}</h1>
             <p className="mt-5 text-2xl font-semibold">{formatUSD(product.price)}</p>
             <p className="mt-7 max-w-xl text-sm leading-7 text-[#64717b]">{product.description}</p>
-            <div className="mt-8 flex flex-wrap gap-3"><AddToCartButton productId={product.id}/><Link href="/panier" className="btn-secondary">Voir le panier</Link></div>
+            <div className="mt-8 flex flex-wrap gap-3"><AddToCartButton productId={product.id}/><Link href="/panier" className="btn-secondary">Voir le panier</Link></div><div className="mt-4"><ProductActions productId={product.id}/></div>
             <div className="mt-8 border-y border-[#e6e2d9] py-5">
               <div className="flex items-center gap-3 text-xs"><PackageCheck size={17} className="text-[#b89555]"/><span>{product.stock > 0 ? `Disponible — ${product.stock} en stock (démo)` : "Indisponible"}</span></div>
               <div className="mt-4 flex items-center gap-3 text-xs"><MapPin size={17} className="text-[#b89555]"/><span>Vendeur basé à {product.city}, RDC</span></div>
@@ -41,6 +43,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </div>
+      <RecommendedProducts currentProductId={product.id}/>
     </main>
   );
 }
