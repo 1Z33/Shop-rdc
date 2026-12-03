@@ -6,7 +6,7 @@ import { ArrowLeft, CheckCircle2, Send } from "lucide-react";
 import { formatUSD } from "@/data/marketplace";
 import { saveSectorRequest } from "@/lib/sector-requests";
 
-type Props = { sector?: string; offerId?: string; offer?: string };
+type Props = { sector?: string; offerId?: string; offer?: string; price?: string };
 const requestTypes: Record<string, string> = {
   store: "Commande / disponibilité", restaurant: "Commande / réservation", hotel: "Réservation de chambre",
   salon: "Prise de rendez-vous", garage: "Demande de devis / rendez-vous", "real-estate": "Demande de visite",
@@ -29,14 +29,14 @@ const labels: Record<string, string> = {
   wellness: "Précisez la prestation et vos préférences de rendez-vous.",
   technology: "Décrivez l'appareil, le modèle et le problème rencontré.",
 };
-export function SectorRequestForm({ sector = "services", offerId = "", offer = "" }: Props) {
+export function SectorRequestForm({ sector = "services", offerId = "", offer = "", price = "0" }: Props) {
   const [name,setName]=useState(""); const [phone,setPhone]=useState(""); const [city,setCity]=useState("");
   const [preferredDate,setPreferredDate]=useState(""); const [details,setDetails]=useState("");
   const [done,setDone]=useState(false);
   const requestType=requestTypes[sector] || "Demande d'information";
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    saveSectorRequest({id:"SR-"+Date.now(),createdAt:new Date().toISOString(),sector,offerId,offerTitle:offer || "Demande générale",price:0,requestType,customer:{name:name.trim(),phone:phone.trim(),city:city.trim(),preferredDate,details:details.trim()},status:"Nouvelle"});
+    saveSectorRequest({id:"SR-"+Date.now(),createdAt:new Date().toISOString(),sector,offerId,offerTitle:offer || "Demande générale",price:Number(price) || 0,requestType,customer:{name:name.trim(),phone:phone.trim(),city:city.trim(),preferredDate,details:details.trim()},status:"Nouvelle"});
     setDone(true);
   }
   if(done) return <main className="min-h-screen bg-[#f4f3ef] px-5 py-20 text-[#172b3a]"><div className="mx-auto max-w-xl border border-[#e5e2da] bg-[#fbfaf7] p-8 text-center"><CheckCircle2 size={38} className="mx-auto text-[#66836e]"/><h1 className="mt-5 text-2xl font-semibold">Demande enregistrée</h1><p className="mt-3 text-sm leading-6 text-[#788389]">Votre demande de démonstration est enregistrée dans ce navigateur. Le professionnel peut la consulter dans son espace de demandes sur ce même appareil.</p><Link href="/" className="btn-primary mt-7 inline-flex">Retour au marché</Link></div></main>;
