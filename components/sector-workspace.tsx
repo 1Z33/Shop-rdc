@@ -7,6 +7,7 @@ import {formatUSD} from "@/data/marketplace";
 
 type SectorId="store"|"restaurant"|"hotel"|"salon"|"garage"|"real-estate"|"transport"|"education"|"events"|"services"|"construction"|"wellness"|"technology";
 type Entry={id:string;title:string;price:number;category:string;detail:string;extra:string;createdAt:string};
+type Field={label:string;placeholder:string};
 
 type Config={title:string;intro:string;unit:string;categoryLabel:string;detailLabel:string;extraLabel:string;fields:Field[];icon:typeof Store;examples:string[]};
 const configs:Record<SectorId,Config>={
