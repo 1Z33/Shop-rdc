@@ -86,7 +86,7 @@ const datasets: Record<BusinessType, {
   },
 };
 
-function AreaChart({ current, previous }: { current: number[]; previous: number[] }) {
+function AreaChart({ current, previous, labels }: { current: number[]; previous: number[]; labels: string[] }) {
   const points = (values: number[]) => values.map((v, i) => `${(i / (values.length - 1)) * 680},${190 - v * 2.15}`).join(" ");
   const currentPoints = points(current);
   const previousPoints = points(previous);
@@ -100,7 +100,7 @@ function AreaChart({ current, previous }: { current: number[]; previous: number[
       <polyline points={currentPoints} fill="none" stroke="#18384a" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
       {current.map((v,i)=><circle key={i} cx={(i/(current.length-1))*680} cy={190-v*2.15} r={i===current.length-1?5:2.4} fill={i===current.length-1?"#b89555":"#18384a"} stroke="#fff" strokeWidth="2"/>)}
     </svg>
-    <div className="mt-1 flex justify-between text-[10px] text-[#879198]"><span>01 Nov</span><span>05 Nov</span><span>10 Nov</span><span>15 Nov</span><span>20 Nov</span><span>25 Nov</span><span>30 Nov</span></div>
+    <div className="mt-1 flex justify-between gap-2 text-[10px] text-[#879198]">{labels.map((label,i)=><span key={i}>{label}</span>)}</div>
   </div>;
 }
 
