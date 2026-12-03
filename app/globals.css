@@ -20,3 +20,17 @@ button { font:inherit; cursor:pointer; }
 .float-slow { animation:float 6s ease-in-out infinite; }
 @keyframes float { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-10px) rotate(1deg); } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+
+/* Accessibilité et confort d'utilisation */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible { outline:3px solid var(--brass); outline-offset:3px; }
+button:disabled { cursor:not-allowed; opacity:.55; }
+input,select,textarea { max-width:100%; }
+textarea { resize:vertical; }
+@media(max-width:640px) {
+  .shell { width:min(100% - 32px,1240px); }
+  .display { font-size:clamp(38px,11vw,58px); }
+  .section-title { font-size:clamp(26px,8vw,36px); }
+}
+@media(hover:none) {
+  .product-card:hover .product-art { transform:none; }
+}
