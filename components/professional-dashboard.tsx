@@ -148,7 +148,6 @@ export function ProfessionalDashboard() {
   const chartCurrent = sample(data.series).map(v=>v*chartFactors[chartMode]);
   const chartPrevious = sample(data.comparison).map(v=>v*chartFactors[chartMode]);
   const chartLabels = Array.from({length:Math.min(7,sampleCount)},(_,i)=>{
-    const end = new Date((range==="Personnalisée"?customEnd:"2026-12-03")+"T12:00:00");
     const start = new Date((range==="Personnalisée"?customStart:"2026-12-03")+"T12:00:00");
     if (range!=="Personnalisée") start.setDate(start.getDate()-periodDays+1);
     const date = new Date(start);
