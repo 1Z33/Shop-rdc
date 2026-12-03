@@ -125,7 +125,7 @@ export function ComparePage() {
   const [ids, setIds] = useState<string[]>([]);
   useEffect(() => { const sync = () => setIds(readIds(COMPARE_KEY)); sync(); window.addEventListener(COMPARE_EVENT, sync); window.addEventListener("storage", sync); return () => { window.removeEventListener(COMPARE_EVENT, sync); window.removeEventListener("storage", sync); }; }, []);
   const selected = products.filter((product) => ids.includes(product.id));
-  const rows: { label: string; value: (typeof products)[number] extends infer T ? (product: typeof products[number]) => string : never }[] = [
+  const rows: { label: string; value: (product: (typeof products)[number]) => string }[] = [
     { label: "Prix", value: (product) => formatUSD(product.price) },
     { label: "Catégorie", value: (product) => product.category },
     { label: "Vendeur", value: (product) => product.shop },
