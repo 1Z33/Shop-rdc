@@ -47,7 +47,9 @@ La section des secteurs et les modèles ci-dessus présentent la direction produ
 
 - Accueil marketplace responsive avec présentation multisectorielle
 - Espace professionnel de démonstration sur `/espace-pro` avec tableau de bord analytique adapté à six types d'activité
-- Indicateurs KPI, graphique d'évolution comparatif, répartition par catégorie/canal et tableaux d'opérations récentes
+- Indicateurs KPI, graphiques avec sélection du chiffre d'affaires, des coûts estimés, du bénéfice estimé et du volume d'activité
+- Filtres de période (7, 30, 90 jours, année) et sélection d'une plage de dates personnalisée
+- Premiers indicateurs financiers simulés (coûts, bénéfice et marge), explicitement signalés comme hypothèses de démonstration
 - Catalogue avec recherche par produit, boutique, catégorie et ville
 - Fiches produits détaillées : description, caractéristiques, stock fictif et vendeur
 - Pages individuelles de boutiques : présentation, histoire et catalogue vendeur
