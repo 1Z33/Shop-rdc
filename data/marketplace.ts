@@ -29,12 +29,107 @@ export type Shop = {
   productIds: string[];
 };
 
+export type ActivitySector = {
+  name: string;
+  examples: string;
+  model: string;
+  description: string;
+};
+
 export const categories = [
   "Mode & accessoires",
-  "Beauté & bien-être",
+  "Beauté & coiffure",
+  "Restaurants & alimentation",
+  "Hôtels & hébergement",
+  "Électronique & technologie",
   "Maison & décoration",
-  "Technologie",
-  "Services",
+  "Automobile & transport",
+  "Immobilier & construction",
+  "Santé & bien-être",
+  "Éducation & formation",
+  "Événementiel & création",
+  "Services aux particuliers et entreprises",
+];
+
+export const activitySectors: ActivitySector[] = [
+  {
+    name: "Boutiques et magasins",
+    examples: "Mode, chaussures, cosmétiques, téléphones, meubles, électroménager",
+    model: "Catalogue, stock et panier",
+    description: "Présenter les articles, afficher les prix et recevoir des commandes.",
+  },
+  {
+    name: "Salons et beauté",
+    examples: "Salons de coiffure, barbiers, instituts, maquilleurs, ongleries",
+    model: "Prestations et rendez-vous",
+    description: "Afficher les services, les tarifs, les horaires et les disponibilités.",
+  },
+  {
+    name: "Restaurants et alimentation",
+    examples: "Restaurants, fast-foods, cafés, pâtisseries, traiteurs, boulangeries",
+    model: "Menu et commandes",
+    description: "Publier un menu, recevoir des commandes et organiser retrait ou livraison.",
+  },
+  {
+    name: "Hôtels et hébergement",
+    examples: "Hôtels, résidences, appartements meublés, maisons d'hôtes",
+    model: "Chambres et réservations",
+    description: "Présenter les chambres, les équipements, les prix par nuit et les disponibilités.",
+  },
+  {
+    name: "Garages et automobile",
+    examples: "Garages, mécaniciens, car wash, pièces détachées, location de véhicules",
+    model: "Services, devis et rendez-vous",
+    description: "Décrire les interventions, recevoir des demandes de devis et fixer des rendez-vous.",
+  },
+  {
+    name: "Technologie et réparation",
+    examples: "Informatique, téléphonie, réparation, accessoires et assistance numérique",
+    model: "Produits et prestations",
+    description: "Vendre du matériel et présenter les services de réparation ou d'assistance.",
+  },
+  {
+    name: "Maison, artisanat et construction",
+    examples: "Mobilier, décoration, plomberie, électricité, peinture, matériaux",
+    model: "Catalogue et demandes de devis",
+    description: "Mettre en valeur les réalisations, les matériaux et les prestations sur mesure.",
+  },
+  {
+    name: "Transport et logistique",
+    examples: "Transporteurs, déménagement, livraison, location et navettes",
+    model: "Offres et demandes de service",
+    description: "Présenter les zones desservies, les formules et recevoir des demandes.",
+  },
+  {
+    name: "Immobilier",
+    examples: "Agences, propriétaires, locations, ventes et gestion immobilière",
+    model: "Annonces et visites",
+    description: "Publier des biens avec photos, caractéristiques et demandes de visite.",
+  },
+  {
+    name: "Santé et bien-être",
+    examples: "Centres de bien-être, salles de sport, nutrition, cabinets et laboratoires",
+    model: "Prestations et prise de contact",
+    description: "Présenter les services et faciliter les demandes de rendez-vous, dans le respect des règles du secteur.",
+  },
+  {
+    name: "Éducation et formation",
+    examples: "Centres de formation, cours particuliers, écoles et ateliers",
+    model: "Programmes et inscriptions",
+    description: "Présenter les formations, les programmes, les tarifs et les demandes d'inscription.",
+  },
+  {
+    name: "Événementiel et création",
+    examples: "Photographes, vidéastes, décorateurs, DJs et organisateurs",
+    model: "Portfolio, forfaits et réservation",
+    description: "Montrer les réalisations, détailler les forfaits et recevoir des demandes de disponibilité.",
+  },
+  {
+    name: "Services professionnels",
+    examples: "Comptabilité, conseil, agences, nettoyage et maintenance",
+    model: "Prestations et demandes de devis",
+    description: "Présenter les compétences, les offres et les moyens de contacter un prestataire.",
+  },
 ];
 
 export const shops: Shop[] = [
