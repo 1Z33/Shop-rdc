@@ -50,7 +50,11 @@ La section des secteurs et les modèles ci-dessus présentent la direction produ
 - Indicateurs KPI, graphiques avec sélection du chiffre d'affaires, des coûts estimés, du bénéfice estimé et du volume d'activité
 - Filtres de période (7, 30, 90 jours, année) et sélection d'une plage de dates personnalisée
 - Premiers indicateurs financiers simulés (coûts, bénéfice et marge), explicitement signalés comme hypothèses de démonstration
-- Catalogue avec recherche par produit, boutique, catégorie et ville
+- Recherche catalogue enrichie : suggestions instantanées, recherche dans les descriptions/caractéristiques, filtres catégorie et ville, tri par prix ou nom
+- Favoris client persistants dans le navigateur, accessibles sur `/favoris`
+- Comparateur de trois produits maximum avec prix, vendeur, ville, disponibilité et caractéristiques, sur `/comparateur`
+- Recommandations contextuelles basées sur les catégories récemment consultées (avec sélection de repli)
+- Profils vendeurs enrichis : identité visuelle, présentation, secteur, ville et catalogue
 - Fiches produits détaillées : description, caractéristiques, stock fictif et vendeur
 - Pages individuelles de boutiques : présentation, histoire et catalogue vendeur
 - Panier persistant dans le navigateur (localStorage) : ajout, quantité, suppression et total
@@ -80,6 +84,8 @@ npm run build
 - `/produit/sac-nuru-cuir-cognac` — fiche produit
 - `/boutique/atelier-mwezi` — boutique
 - `/panier` — panier
+- `/favoris` — sélection personnelle du client
+- `/comparateur` — comparaison de produits
 - `/espace-pro` — tableau de bord professionnel (données fictives)
 
-Les boutiques, produits, stocks et prix sont fictifs. Le panier est enregistré uniquement dans le navigateur. Aucun paiement, compte utilisateur, commande réelle ou service backend n'est connecté. Les données de l'espace professionnel sont fictives et servent uniquement à présenter les interfaces analytiques.
+Les boutiques, produits, stocks et prix sont fictifs. Le panier, les favoris, les produits à comparer et l’historique de consultation sont enregistrés uniquement dans le navigateur. Les recommandations sont calculées à partir de ces données locales et du catalogue de démonstration. Aucun paiement, compte utilisateur, commande réelle, avis vérifié, profil vendeur vérifié ou service backend n'est connecté. Les données de l'espace professionnel sont fictives et servent uniquement à présenter les interfaces analytiques.
