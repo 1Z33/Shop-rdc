@@ -148,9 +148,12 @@ export function ProfessionalDashboard() {
   const chartCurrent = sample(data.series).map(v=>v*chartFactors[chartMode]);
   const chartPrevious = sample(data.comparison).map(v=>v*chartFactors[chartMode]);
   const chartLabels = Array.from({length:Math.min(7,sampleCount)},(_,i)=>{
-    const start = new Date((range==="Personnalisée"?customStart:"2026-11-04")+"T12:00:00");
-    start.setDate(start.getDate()+Math.round(i*(periodDays-1)/(Math.min(7,sampleCount)-1)));
-    return start.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});
+    const end = new Date((range==="Personnalisée"?customEnd:"2026-12-03")+"T12:00:00");
+    const start = new Date((range==="Personnalisée"?customStart:"2026-12-03")+"T12:00:00");
+    if (range!=="Personnalisée") start.setDate(start.getDate()-periodDays+1);
+    const date = new Date(start);
+    date.setDate(date.getDate()+Math.round(i*(periodDays-1)/(Math.min(7,sampleCount)-1)));
+    return date.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});
   });
   const formatMoney = (v:number) => "$"+Math.round(v).toLocaleString("fr-FR");
   const financeMetrics = [
