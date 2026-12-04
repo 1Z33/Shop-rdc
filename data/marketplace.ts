@@ -35,7 +35,7 @@ export const activitySectors: ActivitySector[] = [
 
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
 const photos = {
-  fashion: ["photo-1542291026-7eec264c27ff","photo-1548036328-c9fa89d128fa","photo-1529139574466-a303027c1d8","photo-1491553895911-0055ujd9b1c2","photo-1515886657613-9f3515b0c78f"],
+  fashion: ["photo-1542291026-7eec264c27ff","photo-1548036328-c9fa89d128fa","photo-1529139574466-a303027c1d8","photo-1491553895911-0055d8b5a6e8","photo-1515886657613-9f3515b0c78f"],
   tech: ["photo-1511707171634-5f897ff02aa9","photo-1517336714731-489689fd1ca8","photo-1523275335684-37898b6baf30","photo-1505740420928-5e560c06d30e","photo-1546868871-7041f2a55e12"],
   beauty: ["photo-1596462502278-27bfdc403348","photo-1608571423902-eed4a5ad8108","photo-1592945403244-b3fbafd7f539","photo-1608248543803-ba4f8c70ae0b","photo-1611930022073-b7a4ba5fcccd"],
   home: ["photo-1555041469-a586c61ea9bc","photo-1616486338812-3dadae4b4ace","photo-1600210492486-724fe5c67fb0","photo-1493663284031-b7e3aefcae8e","photo-1618221195710-dd6b41faaea6"],
